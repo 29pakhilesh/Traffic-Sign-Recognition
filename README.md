@@ -1,180 +1,354 @@
 <div align="center">
-  <img src="frontend/static/site-logo.png" alt="Traffic Sign Recognition" width="140" />
 
-  # Traffic Sign Recognition
+<img src="frontend/static/site-logo.png" width="140" />
 
-  Deep learning traffic sign recognition with a Python backend and a modern web UI (upload + live webcam).
+# 🚦 Traffic Sign Recognition
 
-  <p>
-    <img alt="Python" src="https://img.shields.io/badge/Python-3776AB?logo=python&logoColor=white" />
-    <img alt="PyTorch" src="https://img.shields.io/badge/PyTorch-EE4C2C?logo=pytorch&logoColor=white" />
-    <img alt="FastAPI" src="https://img.shields.io/badge/FastAPI-009688?logo=fastapi&logoColor=white" />
-    <img alt="Uvicorn" src="https://img.shields.io/badge/Uvicorn-111827?logo=gunicorn&logoColor=white" />
-    <img alt="JavaScript" src="https://img.shields.io/badge/JavaScript-F7DF1E?logo=javascript&logoColor=000" />
-    <img alt="HTML5" src="https://img.shields.io/badge/HTML5-E34F26?logo=html5&logoColor=white" />
-    <img alt="CSS3" src="https://img.shields.io/badge/CSS3-1572B6?logo=css3&logoColor=white" />
-  </p>
+### Deep Learning based Traffic Sign Classification using ResNet18, FastAPI & PyTorch
+
+A modern deep learning web application capable of recognizing and classifying traffic signs from uploaded images and live webcam feeds using a fine-tuned **ResNet18 CNN** trained on the **German Traffic Sign Recognition Benchmark (GTSRB)** dataset.
+
+<p align="center">
+  <img src="https://img.shields.io/badge/Python-3776AB?style=for-the-badge&logo=python&logoColor=white"/>
+  <img src="https://img.shields.io/badge/PyTorch-EE4C2C?style=for-the-badge&logo=pytorch&logoColor=white"/>
+  <img src="https://img.shields.io/badge/FastAPI-009688?style=for-the-badge&logo=fastapi&logoColor=white"/>
+  <img src="https://img.shields.io/badge/Uvicorn-111827?style=for-the-badge&logo=gunicorn&logoColor=white"/>
+  <img src="https://img.shields.io/badge/HTML5-E34F26?style=for-the-badge&logo=html5&logoColor=white"/>
+  <img src="https://img.shields.io/badge/CSS3-1572B6?style=for-the-badge&logo=css3&logoColor=white"/>
+  <img src="https://img.shields.io/badge/JavaScript-F7DF1E?style=for-the-badge&logo=javascript&logoColor=black"/>
+  <img src="https://img.shields.io/badge/Deep%20Learning-0A192F?style=for-the-badge"/>
+</p>
+
 </div>
 
 ---
 
-## Highlights
+# 📌 Overview
 
-- **Model**: ResNet18 fine-tuned on **GTSRB (43 classes)**
-- **Modes**: upload image + live webcam inference
-- **UI**: responsive, demo-friendly layout (output beside camera)
+This project is a deep learning based **Traffic Sign Recognition System** designed to classify road traffic signs in real time using computer vision and convolutional neural networks.
 
-> Educational demo only — not for real driving decisions.
+The application combines:
+- 🧠 Deep Learning with PyTorch
+- ⚡ FastAPI backend
+- 🌐 Interactive frontend UI
+- 🎥 Live webcam inference
+- 📷 Image upload prediction
+- 📊 Explainability preview
+- 🖼️ Traffic sign catalog visualization
 
----
-
-## Project structure
-
-- `backend/`
-  - `outputs/`: saved checkpoints (e.g. `best_model.pt`)
-- `frontend/`
-  - `index.html`, `static/styles.css`, `static/app.js`: website UI
-- `data/`
-  - GTSRB dataset folder (downloaded/extracted by torchvision or placed manually)
+The model is trained on the **GTSRB dataset**, containing 43 different traffic sign classes collected from real-world driving environments.
 
 ---
 
-## Quickstart
+# ✨ Features
 
-From the repo root:
+## 🧠 Deep Learning Classification
+- ResNet18 transfer learning model
+- 43 traffic sign classes
+- GPU/CPU compatible inference
+- Fast prediction pipeline
+
+## 🎥 Live Webcam Recognition
+- Real-time webcam classification
+- Browser-based camera integration
+- Continuous frame prediction
+
+## 📷 Upload Image Prediction
+- Upload any traffic sign image
+- View top-k predictions
+- Confidence score visualization
+
+## 🔍 Explainability Preview
+Displays the cropped image region processed by the neural network.
+
+## 🖼️ Sign Catalog Generator
+Creates reference thumbnails for every traffic sign class.
+
+## 🌐 FastAPI Backend
+REST API powered backend with lightweight deployment.
+
+## 💻 Responsive Frontend
+Modern responsive frontend built with:
+- HTML
+- CSS
+- Vanilla JavaScript
+
+---
+
+# 🧠 Deep Learning Pipeline
+
+```mermaid
+flowchart LR
+
+A[Input Image] --> B[Image Preprocessing]
+B --> C[Data Augmentation]
+C --> D[ResNet18 CNN]
+D --> E[Feature Extraction]
+E --> F[Softmax Classification]
+F --> G[Predicted Traffic Sign]
+```
+
+---
+
+# 📚 Dataset
+
+## German Traffic Sign Recognition Benchmark (GTSRB)
+
+The project uses the **GTSRB dataset**, a widely used benchmark dataset for traffic sign classification tasks.
+
+### Dataset Characteristics
+
+| Property | Value |
+|---|---|
+| Classes | 43 |
+| Type | Multi-class Classification |
+| Images | 50,000+ |
+| Framework | Supervised Learning |
+
+### Real-world Variations Included
+
+- Lighting changes
+- Motion blur
+- Camera angle shifts
+- Partial occlusion
+- Background clutter
+- Distance scaling
+
+---
+
+# 🏗️ Model Architecture
+
+## Default Model: ResNet18
+
+The classifier uses transfer learning with a pretrained ResNet18 backbone.
+
+### Training Details
+
+| Component | Value |
+|---|---|
+| Architecture | ResNet18 |
+| Framework | PyTorch |
+| Loss Function | Cross Entropy Loss |
+| Optimizer | AdamW |
+| Classes | 43 |
+
+---
+
+# 🔄 Data Augmentation
+
+```mermaid
+flowchart TD
+
+A[Original Image]
+A --> B[Random Rotation]
+A --> C[Affine Translation]
+A --> D[Random Scaling]
+A --> E[Color Jitter]
+
+B --> F[Augmented Dataset]
+C --> F
+D --> F
+E --> F
+```
+
+---
+
+# 📦 Generated Outputs
+
+Training automatically generates:
+
+```text
+backend/outputs/best_model.pt
+backend/outputs/metrics.json
+backend/outputs/history.json
+```
+
+---
+
+# 📁 Project Structure
+
+```text
+Traffic-Sign-Recognition/
+│
+├── backend/
+│   ├── outputs/
+│   ├── scripts/
+│   └── traffic_adas/
+│       ├── train.py
+│       ├── model.py
+│       ├── predictor.py
+│       ├── main.py
+│       └── infer.py
+│
+├── frontend/
+│   ├── index.html
+│   └── static/
+│       ├── app.js
+│       ├── styles.css
+│       └── site-logo.png
+│
+├── data/
+├── Makefile
+├── requirements.txt
+└── README.md
+```
+
+---
+
+# ⚡ Quick Start
+
+## 1️⃣ Clone Repository
+
+```bash
+git clone https://github.com/29pakhilesh/Traffic-Sign-Recognition.git
+cd Traffic-Sign-Recognition
+```
+
+---
+
+## 2️⃣ Setup Environment
 
 ```bash
 make setup
-make train
-make catalog
-make run
 ```
 
-Then open `http://127.0.0.1:8000`.
+Creates:
+- local `.venv`
+- installs dependencies
 
 ---
 
-## Setup
-
-Creates a local virtual environment and installs dependencies:
-
-```bash
-make setup
-```
-
-If you already have the venv, install deps only:
-
-```bash
-make install
-```
-
----
-
-## Train the classifier
-
-### Default (recommended)
+## 3️⃣ Train the Model
 
 ```bash
 make train
 ```
 
-This trains ResNet18 on GTSRB and writes:
+### Training Workflow
 
-- `backend/outputs/best_model.pt`
-- `backend/outputs/metrics.json`
-- `backend/outputs/history.json`
+```mermaid
+flowchart LR
 
-> Tip (macOS): if you see `torch_shm_manager ... Operation not permitted`, re-run training with a single worker
-> (this project’s `make train` is the easiest path). 
+A[Load Dataset] --> B[Apply Augmentation]
+B --> C[Train ResNet18]
+C --> D[Validate Model]
+D --> E[Save Best Checkpoint]
+```
 
 ---
 
-## Build the catalog (optional but recommended)
-
-Creates per-class reference PNGs for the UI:
+## 4️⃣ Build Traffic Sign Catalog
 
 ```bash
 make catalog
 ```
 
-Outputs are stored under `backend/assets/sign_catalog/` and served by the backend at:
-
-- `GET /api/catalog/{class_id}.png`
+Creates per-class reference images for the frontend UI.
 
 ---
 
-## Run the app
-
-Starts the FastAPI server (which also serves the frontend):
+## 5️⃣ Run the Web Application
 
 ```bash
 make run
 ```
 
-Change port:
+Open in browser:
 
-```bash
-PORT=8001 make run
+```text
+http://127.0.0.1:8000
 ```
 
 ---
 
-## Using the web UI
+# 🌐 Web Application
 
-### Upload mode (most accurate)
+## 📷 Upload Mode
 
-Upload a sign image and get top‑k predictions.
-
-API used:
-- `POST /api/predict` (classifier)
-
-### Live camera mode
-
-Webcam frames are sampled a few times per second.
-
-- **Center-crop path**: good when the sign is centered (fast and stable)
-
-API used:
-- `POST /api/predict` (classifier)
+Upload traffic sign images and receive:
+- predicted class
+- confidence score
+- top-k predictions
 
 ---
 
-## Offline / internet usage
+## 🎥 Webcam Mode
 
-Training/inference is **offline once assets are present locally**.
+Uses browser webcam for continuous live classification.
 
-Internet is only needed to download missing assets:
-- the **GTSRB dataset** (if not already in `data/`)
-- **ResNet18 pretrained weights** (if not already cached)
+### Recommended Usage
+- Keep sign near center
+- Ensure proper lighting
+- Use clear sign images
 
-Strict offline training (no downloads, no pretrained):
+---
+
+# 🔌 API Endpoints
+
+| Endpoint | Method | Description |
+|---|---|---|
+| `/api/status` | GET | Server status |
+| `/api/predict` | POST | Predict traffic sign |
+| `/api/catalog/{class_id}.png` | GET | Get catalog image |
+
+---
+
+# 🖥️ CLI Inference
+
+Run prediction directly from terminal:
 
 ```bash
-make train
+make infer IMAGE=/path/to/image.jpg
 ```
 
 ---
 
-## Troubleshooting
+# 🌍 Offline Support
 
-- **“No checkpoint loaded”**
-  - Train first (`make train`) and then restart `make run`
-  - Ensure `backend/outputs/best_model.pt` exists
+Training and inference work offline once required assets are available locally.
 
-- **macOS error: `torch_shm_manager ... Operation not permitted`**
-  - Train with `--num-workers 0`
-
-- **Live mode looks wrong**
-  - Use **center-crop**
-  - Use clearer, larger signs in frame for the demo
+Internet is only needed for:
+- downloading GTSRB dataset
+- downloading pretrained ResNet18 weights
 
 ---
 
-## Commands reference
+# 🛠️ Commands Reference
 
-- `make setup`: create venv + install deps
-- `make train`: train classifier
-- `make catalog`: build per-class UI catalog images
-- `make run`: run server + UI
-- `make infer IMAGE=/path/to/image.jpg`: CLI inference
+| Command | Purpose |
+|---|---|
+| `make setup` | Setup virtual environment |
+| `make install` | Install dependencies |
+| `make train` | Train classifier |
+| `make catalog` | Build class catalog |
+| `make run` | Start FastAPI server |
+| `make infer IMAGE=...` | CLI inference |
 
+---
+
+# 🚫 Git Ignore Notes
+
+Large/generated files excluded from GitHub:
+
+```text
+data/
+backend/outputs/
+backend/runs/
+.venv/
+```
+
+---
+
+# 🚀 Future Improvements
+
+```mermaid
+mindmap
+  root((Future Scope))
+    ONNX Export
+    TensorRT Optimization
+    Mobile Responsive UI
+    Advanced Explainability
+    Faster Real-time Inference
+    Detection Pipeline
+    Model Benchmark Dashboard
+```
