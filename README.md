@@ -78,14 +78,22 @@ Modern responsive frontend built with:
 # 🧠 Deep Learning Pipeline
 
 ```mermaid
-flowchart LR
+flowchart TD
 
-A[Input Image] --> B[Image Preprocessing]
-B --> C[Data Augmentation]
-C --> D[ResNet18 CNN]
-D --> E[Feature Extraction]
-E --> F[Softmax Classification]
-F --> G[Predicted Traffic Sign]
+A["Input<br/>Image"]
+B["Image<br/>Preprocessing"]
+C["Data<br/>Augmentation"]
+D["ResNet18<br/>CNN"]
+E["Feature<br/>Extraction"]
+F["Softmax<br/>Classification"]
+G["Predicted<br/>Traffic Sign"]
+
+A --> B
+B --> C
+C --> D
+D --> E
+E --> F
+F --> G
 ```
 
 ---
@@ -139,13 +147,21 @@ The classifier uses transfer learning with a pretrained ResNet18 backbone.
 ```mermaid
 flowchart TD
 
-A[Original Image]
-A --> B[Random Rotation]
-A --> C[Affine Translation]
-A --> D[Random Scaling]
-A --> E[Color Jitter]
+A["Original<br/>Image"]
 
-B --> F[Augmented Dataset]
+B["Random<br/>Rotation"]
+C["Affine<br/>Translation"]
+D["Random<br/>Scaling"]
+E["Color<br/>Jitter"]
+
+F["Augmented<br/>Dataset"]
+
+A --> B
+A --> C
+A --> D
+A --> E
+
+B --> F
 C --> F
 D --> F
 E --> F
@@ -227,12 +243,18 @@ make train
 ### Training Workflow
 
 ```mermaid
-flowchart LR
+flowchart TD
 
-A[Load Dataset] --> B[Apply Augmentation]
-B --> C[Train ResNet18]
-C --> D[Validate Model]
-D --> E[Save Best Checkpoint]
+A["Load<br/>Dataset"]
+B["Apply<br/>Augmentation"]
+C["Train<br/>ResNet18"]
+D["Validate<br/>Model"]
+E["Save Best<br/>Checkpoint"]
+
+A --> B
+B --> C
+C --> D
+D --> E
 ```
 
 ---
@@ -335,20 +357,4 @@ data/
 backend/outputs/
 backend/runs/
 .venv/
-```
-
----
-
-# 🚀 Future Improvements
-
-```mermaid
-mindmap
-  root((Future Scope))
-    ONNX Export
-    TensorRT Optimization
-    Mobile Responsive UI
-    Advanced Explainability
-    Faster Real-time Inference
-    Detection Pipeline
-    Model Benchmark Dashboard
 ```
