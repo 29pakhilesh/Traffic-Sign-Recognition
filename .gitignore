@@ -1,0 +1,23 @@
+.venv/
+
+# Python
+__pycache__/
+**/__pycache__/
+*.py[cod]
+*.pyo
+
+# Extra safety (this repo)
+backend/traffic_adas/__pycache__/
+
+# macOS
+.DS_Store
+
+# Datasets / generated assets (keep repo small)
+data/
+backend/assets/sign_catalog/
+
+# Model outputs / checkpoints (don’t commit large binaries)
+backend/outputs/
+
+# Local logs
+*.log
