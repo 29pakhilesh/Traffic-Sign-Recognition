@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Traffic Sign Recognition · ADAS-style demo</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,600;0,9..40,700&family=JetBrains+Mono:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/static/styles.css?v=20260506" />
+  </head>
+  <body>
+    <div class="bg-grid" aria-hidden="true"></div>
+
+    <header class="top">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">
+          <img class="site-logo" src="/static/site-logo.png?v=20260506" alt="" />
+          <img id="brand-icon" class="brand-icon hidden" alt="" />
+        </div>
+        <div>
+          <h1>Traffic Sign Recognition</h1>
+          <p class="tagline">Deep learning demo · GTSRB · upload or live camera</p>
+        </div>
+      </div>
+      <div class="top-right">
+        <button id="theme-toggle" class="theme-switch" type="button" aria-label="Toggle dark/light mode">
+          <span class="theme-switch-track" aria-hidden="true">
+            <span class="theme-switch-car" aria-hidden="true">
+              <span class="car-body" aria-hidden="true"></span>
+              <span class="car-window" aria-hidden="true"></span>
+              <span class="car-wheel w1" aria-hidden="true"></span>
+              <span class="car-wheel w2" aria-hidden="true"></span>
+              <span class="car-headlight" aria-hidden="true"></span>
+              <span class="car-beam" aria-hidden="true"></span>
+            </span>
+          </span>
+        </button>
+      </div>
+    </header>
+
+    <div id="banner-offline" class="banner banner-warn hidden" role="alert"></div>
+
+    <nav class="mode-bar" aria-label="Input mode">
+      <button type="button" class="mode-btn is-active" data-mode="upload">Upload image</button>
+      <button type="button" class="mode-btn" data-mode="live">Live camera</button>
+    </nav>
+
+    <main class="layout">
+      <section id="panel-upload" class="panel">
+        <div class="card upload-card">
+          <h2 class="card-title">Upload a sign</h2>
+          <p class="card-lead">
+            Cropped sign photos match the benchmark best. The backend uses a <strong>convolutional deep network</strong>
+            (transfer learning on ImageNet when trained as ResNet18) with softmax over 43 classes.
+          </p>
+          <div
+            id="dropzone"
+            class="dropzone"
+            tabindex="0"
+            role="button"
+            aria-label="Drop an image here or press Enter to browse"
+          >
+            <div class="dropzone-inner">
+              <span class="dz-icon" aria-hidden="true">
+                <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                  <path d="M12 16V4m0 0 4 4m-4-4-4 4" />
+                  <path d="M4 20h16" />
+                </svg>
+              </span>
+              <p><strong>Drop</strong> an image here or <strong>browse</strong></p>
+              <p class="dz-meta">PNG · JPEG · WebP · up to 8MB</p>
+            </div>
+          </div>
+          <input type="file" id="file-input" accept="image/png,image/jpeg,image/webp" hidden />
+          <label class="inline-check">
+            <input type="checkbox" id="upload-center-crop" />
+            Center-crop before classify (helps when the sign is small inside the frame)
+          </label>
+          <div class="slider-row">
+            <label for="upload-crop-frac" class="slider-label">Crop strength</label>
+            <input id="upload-crop-frac" type="range" min="0.35" max="1" step="0.01" value="0.72" />
+            <span id="upload-crop-frac-val" class="mono-muted">0.72</span>
+          </div>
+          <p id="hint-file" class="fineprint"></p>
+        </div>
+      </section>
+
+      <section id="panel-live" class="panel hidden">
+        <div class="card live-card">
+          <h2 class="card-title">Live camera</h2>
+          <p class="card-lead">
+            Frames are sampled a few times per second and sent to the backend. Toggle <strong>ADAS overlays</strong> for
+            detector boxes + classifier readouts (traffic lights use color heuristics). Without sign-trained YOLO
+            weights, treat results as a <strong>demo</strong>—not roadway truth.
+          </p>
+          <div class="live-toolbar">
+            <div class="live-toolbar-actions">
+              <button type="button" id="btn-live-start" class="btn btn-primary">Start camera</button>
+              <button type="button" id="btn-live-stop" class="btn ghost" disabled>Stop</button>
+              <span id="live-fps" class="live-fps mono-muted"></span>
+            </div>
+            <label class="inline-check live-check">
+              <input type="checkbox" id="live-adas-detect" />
+              ADAS overlays (detect → classify crops; slower)
+            </label>
+            <label class="inline-check live-check">
+              <input type="checkbox" id="live-center-crop" checked />
+              Center-crop classifier path (when ADAS overlays off)
+            </label>
+            <div class="slider-row live-slider">
+              <label for="det-conf" class="slider-label">Detector confidence</label>
+              <input id="det-conf" type="range" min="0.05" max="0.85" step="0.01" value="0.22" />
+              <span id="det-conf-val" class="mono-muted">0.22</span>
+            </div>
+            <div class="slider-row live-slider">
+              <label for="live-crop-frac" class="slider-label">Center-crop strength</label>
+              <input id="live-crop-frac" type="range" min="0.35" max="1" step="0.01" value="0.55" />
+              <span id="live-crop-frac-val" class="mono-muted">0.55</span>
+            </div>
+          </div>
+          <div class="live-stage">
+            <div class="live-video-wrap">
+              <video id="live-video" playsinline muted autoplay></video>
+              <div id="live-overlay" class="live-overlay">Camera off</div>
+              <div class="reticle" aria-hidden="true"></div>
+              <canvas id="live-boxes" class="live-boxes" aria-hidden="true"></canvas>
+            </div>
+            <p class="fineprint">Uses your browser camera locally; frames are sent to this app’s backend only.</p>
+          </div>
+        </div>
+      </section>
+
+      <section id="results" class="results hidden" aria-live="polite">
+        <div class="card preview-card">
+          <h2 class="card-title">Input preview</h2>
+          <figure class="preview-frame">
+            <img id="preview-img" alt="Last frame sent to the model" />
+          </figure>
+          <p id="preview-caption" class="fineprint"></p>
+        </div>
+
+        <div class="card sees-card">
+          <h2 class="card-title">What the model “sees”</h2>
+          <p class="card-lead">
+            This is the cropped region that gets classified (helps explain why framing matters in live demos).
+          </p>
+          <figure class="sees-frame">
+            <img id="sees-img" alt="Cropped region used for recognition" />
+          </figure>
+          <p id="sees-caption" class="fineprint"></p>
+        </div>
+
+        <div class="card insight-card">
+          <h2 class="card-title">Recognition</h2>
+          <div id="primary" class="primary"></div>
+          <h3 class="subhead">Top matches</h3>
+          <ul id="rank-list" class="rank-list"></ul>
+        </div>
+
+        <div class="card catalog-card">
+          <h2 class="card-title">Recognized sign (reference)</h2>
+          <p class="card-lead">
+            Example image for the predicted class from the GTSRB training set (build with
+            <span class="mono-inline">python scripts/build_sign_catalog.py</span>).
+          </p>
+          <div id="catalog-shell" class="catalog-shell">
+            <div id="catalog-fallback" class="catalog-fallback hidden" aria-hidden="true">
+              <div class="pulse-ring"></div>
+              <div class="pulse-ring delay"></div>
+              <p class="catalog-fallback-label">Catalog not built</p>
+            </div>
+            <img id="catalog-img" class="catalog-img hidden" alt="Reference traffic sign for predicted class" />
+          </div>
+          <p id="catalog-caption" class="fineprint"></p>
+        </div>
+      </section>
+    </main>
+
+    <footer class="foot">
+      <span>Educational demo only · not for driving decisions</span>
+    </footer>
+
+    <div id="toast" class="toast hidden" role="status"></div>
+
+    <script type="module" src="/static/app.js?v=20260506"></script>
+  </body>
+</html>
