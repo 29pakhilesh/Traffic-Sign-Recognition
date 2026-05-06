@@ -1,23 +1,51 @@
+# Virtual environments
 .venv/
+venv/
+.env
 
-# Python
+# Python cache / compiled files
 __pycache__/
 **/__pycache__/
 *.py[cod]
 *.pyo
 
-# Extra safety (this repo)
+# Extra safety
 backend/traffic_adas/__pycache__/
 
-# macOS
+# macOS system files
 .DS_Store
 
-# Datasets / generated assets (keep repo small)
+# Datasets / generated assets
 data/
+backend/datasets/
 backend/assets/sign_catalog/
 
-# Model outputs / checkpoints (don’t commit large binaries)
+# Training runs / outputs
+backend/runs/
 backend/outputs/
 
-# Local logs
+# Model weights
+backend/yolov8n.pt
+*.pt
+*.pth
+
+# Logs
 *.log
+
+# Jupyter
+.ipynb_checkpoints/
+
+# VS Code
+.vscode/
+
+# JetBrains IDEs
+.idea/
+
+# Build / distribution files
+build/
+dist/
+*.egg-info/
+
+# Temporary files
+*.tmp
+*.temp
